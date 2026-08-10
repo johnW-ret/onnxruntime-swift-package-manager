@@ -2,6 +2,9 @@
 
 A light-weight repository for providing [Swift Package Manager (SPM)](https://www.swift.org/package-manager/) support for [ONNXRuntime](https://github.com/microsoft/onnxruntime). The ONNX Runtime native package is included as a binary dependency of the SPM package.
 
+This fork can also provide a Mac Catalyst slice. See [CATALYST.md](CATALYST.md)
+for the reproducible local build, validation, and release process.
+
 
 SPM is the alternative to CocoaPods when desired platform to consume is mobile iOS.
 
