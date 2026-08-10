@@ -1,0 +1,30 @@
+name: Build Mac Catalyst artifact
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 90
+
+    steps:
+      - name: Check out package
+        uses: actions/checkout@v4
+
+      - name: Install build tools
+        run: brew install cmake ninja
+
+      - name: Build and validate artifact
+        run: scripts/build-catalyst-artifact.sh
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: onnxruntime-1.24.2-catalyst.1
+          path: artifacts/pod-archive-onnxruntime-c-1.24.2-catalyst.1.zip
+          if-no-files-found: error
+          retention-days: 14
